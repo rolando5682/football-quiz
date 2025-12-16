@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz de Fútbol</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0a0a0a;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    .quiz-box {
+      background: #1e1e1e;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 400px;
+      margin: auto;
+    }
+    button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .correct {
+      background: green;
+      color: white;
+    }
+    .wrong {
+      background: red;
+      color: white;
+    }
+    .option {
+      background: #333;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>⚽ Quiz de Fútbol</h1>
+
+  <div class="quiz-box">
+    <h2 id="question"></h2>
+    <div id="options"></div>
+    <p id="score"></p>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "¿Quién es conocido como CR7?",
+        options: ["Messi", "Cristiano Ronaldo", "Mbappé"],
+        answer: 1
+      },
+      {
+        q: "¿Qué jugador ganó 8 Balones de Oro?",
+        options: ["Cristiano Ronaldo", "Messi", "Neymar"],
+        answer: 1
+      },
+      {
+        q: "¿En qué país nació Mbappé?",
+        options: ["Brasil", "España", "Francia"],
+        answer: 2
+      }
+    ];
+
+    let current = 0;
+    let points = 0;
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const scoreEl = document.getElementById("score");
+
+    function loadQuestion() {
+      optionsEl.innerHTML = "";
+      questionEl.textContent = questions[current].q;
+
+      questions[current].options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.textContent = opt;
+        btn.className = "option";
+        btn.onclick = () => checkAnswer(i, btn);
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(i, btn) {
+      if (i === questions[current].answer) {
+        btn.classList.add("correct");
+        points++;
+      } else {
+        btn.classList.add("wrong");
+      }
+
+      setTimeout(() => {
+        current++;
+        if (current < questions.length) {
+          loadQuestion();
+        } else {
+          questionEl.textContent = "🎉 ¡Felicidades! Terminaste el quiz";
+          optionsEl.innerHTML = "";
+          scoreEl.textContent = "Puntaje: " + points + " ⭐";
+        }
+      }, 800);
+    }
+
+    loadQuestion();
+  </script>
+
+</body>
+    </html>
